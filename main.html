@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="图片/设置/iconfont.css">
+    <link rel="stylesheet" href="图片/font_p0vp0ihjqaj/iconfont.css">
+    <link rel="stylesheet" href="/memory test/style.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+    
+    <div class="header">
+        <div class="control_muted">
+            <span class="iconfont icon-24gf-volumeCross" style="font-size: 5vh; color: rgb(250, 250, 250);" id="control_muted"></span>
+        </div>
+    </div>
+    <div class="all_content">
+        <div class="archive">
+            <img src="图片/198fc66ddb51552dd73d31fd498fd6fae6bb897c.jpeg" alt="">
+            <div class="title">
+                <h2>相册集</h2>
+                <p>这是相册集, 有意者可投稿呦</p>
+            </div>
+        </div>
+        <div class="memory_kill">
+            <img src="图片/屏幕截图 2026-02-23 213555.png" alt="">
+            <div class="title">
+                <h2>趣味回忆杀</h2>
+                <p>你能回忆起多少不愿回忆起的东西呢</p>
+            </div>
+        </div>
+        <div class="archive">
+            <img src="图片/45.png" alt="">
+            <div class="title">
+                <h2>暂未开放</h2>
+                <p>先尝尝已经做好的吧。。。</p>
+            </div>
+        </div>
+        
+        <div class="archive">
+            <img src="图片/198fc66ddb51552dd73d31fd498fd6fae6bb897c.jpeg" alt="">
+            <div class="title">
+                <h2>相册集</h2>
+                <p>这是相册集, 有意者可投稿呦</p>
+            </div>
+        </div>
+        <div class="memory_kill">
+            <img src="图片/屏幕截图 2026-02-23 213555.png" alt="">
+            <div class="title">
+                <h2>趣味回忆杀</h2>
+                <p>你能回忆起多少不愿回忆起的东西呢</p>
+            </div>
+        </div>
+        <div class="archive">
+            <img src="图片/45.png" alt="">
+            <div class="title">
+                <h2>暂未开放</h2>
+                <p>先尝尝已经做好的吧。。。</p>
+            </div>
+        </div>
+        
+    </div>
+    <div class="ending">
+
+    </div>
+    <div class="other">
+        <img src="图片/图 (2).gif" alt="">
+    </div>
+  
+    <!-- 一些其他设置 -->
+   
+    <div class="setting_total">
+        <div class="hover_area setting_title">
+            <div class="setting_iconfont">
+                <span class="iconfont icon-shezhi"></span>
+            </div>
+        </div>
+        <div class="setting_content">
+            <div class="set_opacity">
+                <h3>色调</h3>
+                <input type="range" class="control_opacity" min="0" max="0.4" step="0.01" value="0.3">
+            </div>
+            <div class="set_volume">
+                <h3>音量</h3>
+                <input type="range" class="control_volume" min="0" max="0.5" step="0.01" value="0.2">
+            </div>
+            <div class="next_song">
+                <h3>切歌</h3>
+                <button class="change_song"></button>
+            </div>
+        </div>
+    </div>
+ 
+    
+
+
+
+    <script>
+        // 参数设置
+        let audio
+        let musicIndex = 0
+        const ending = document.querySelector('.ending')
+        const body = document.querySelector('body')
+        const control_muted = document.querySelector('.control_muted')
+        const slider = document.querySelector(".control_opacity")
+        const control_muted_button = document.querySelector('#control_muted')
+        const control_volume = document.querySelector('.control_volume')
+        const musicList = ['音乐/A thousand mile.mp3',
+            '音乐/Da Capo.mp3',
+            '音乐/Dramamine.mp3',
+            '音乐/Thanks to(1.5周年OST).mp3'
+        ]
+
+        // 直接用rgba设置，简单明了
+        slider.addEventListener('input', function(){
+            body.style.backgroundColor = `rgba(243, 152, 167, ${this.value})`
+        })
+        
+        // 加载后设置
+            window.onload = function(){
+                audio = document.createElement('audio')
+                audio.src = musicList[0]
+                audio.autoplay = true
+                audio.loop = false
+                audio.controls = false
+                audio.muted = true
+
+                
+             
+            
+        // 新增：监听播放结束
+            audio.addEventListener('ended', function() {
+                // 随机下一首
+                musicIndex = Math.floor(Math.random() * musicList.length)
+                audio.src = musicList[musicIndex]
+                audio.play()
+                console.log("切换到：" + musicList[musicIndex])
+            })
+            ending.appendChild(audio)
+            } 
+        
+
+        control_muted.addEventListener('click', function(){
+            if (audio.muted) {
+                audio.muted = false
+                audio.play()
+                control_muted_button.className = 'iconfont icon-yinliang'
+            }else {
+                audio.muted = true
+                control_muted_button.className = 'iconfont icon-24gf-volumeCross'
+            }
+        })
+
+        control_volume.addEventListener('input',function(){
+            audio.volume = parseFloat(this.value)
+        })
+
+
+
+            
+        // 在屏幕的特定高度范围内，用滚轮横向滚动
+        window.addEventListener('wheel', function(e) {
+            const mouseY = e.clientY
+            const windowHeight = window.innerHeight
+            
+            // 设置触发区域：比如屏幕从上往下 22.5% 到 67.5% 的高度
+            const startY = windowHeight * 0.225   // 22.5% 高度
+            const endY = windowHeight * 0.675    // 67.5% 高度
+            
+            // 如果鼠标在这个高度范围内
+            if (mouseY >= startY && mouseY <= endY) {
+                e.preventDefault()  // 阻止页面上下滚动
+                
+                const container = document.querySelector('.all_content')
+                if (container) {
+                    container.scrollLeft += e.deltaY * 2.5  // 速度调快点
+                    console.log('横向滚动:', container.scrollLeft)
+                }
+            }
+            // 在其他区域正常滚动页面
+        }, { passive: false })
+        
+    </script>
+</body>
+</html>

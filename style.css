@@ -1,0 +1,174 @@
+        .control_opacity{
+            background-color: grey;
+        }
+        
+        .setting_total{
+            position: fixed;
+            display: inline-block;
+            width: 40vh;
+            height: 48vh;
+            top: 20vh;          
+            right: -34vh;
+            transition: transform 1s ease;
+        }
+        .setting_title:hover ~ .setting_total,
+        .setting_content:hover ~ .setting_total,
+        .setting_total:has(.setting_title:hover),
+        .setting_total:has(.setting_content:hover) {
+            transform: translateX(-34vh);
+        }
+        .setting_title{
+            border-bottom-left-radius: 3vh;
+            border-top-left-radius: 3vh;
+            padding: 1vh;
+            width: 100%;
+            background-color: black;
+            opacity: 0.7;
+            display: inline-block;
+            vertical-align: middle;
+        
+        }
+        .setting_iconfont{
+            width: 4vh;
+            transition: transform 2s ease;
+        }
+        
+        .setting_title:hover .setting_iconfont,
+        .setting_content:hover ~ .setting_iconfont {
+            transform: rotate(720deg);
+        }
+        .setting_content{
+            height: 42vh;
+            width: 32vh;
+            position: absolute;
+            right: 0;
+            border-bottom-left-radius: 1.5vh;
+            border-top: 0.5px solid grey;
+            background-color: black;
+            color:aliceblue;
+            opacity: 0.7;
+        }
+        .setting_content > div{
+            margin-top: 2vh;
+            margin-left: 20%;
+        }
+        .setting_content h3{
+            margin-bottom: 1vh;
+        }
+        .setting_content input{
+            width: 70%;
+        }
+        .setting_content .change_song{
+            background-color: aqua;
+            cursor: pointer;
+            height: 2.5vh;
+            width: 5vh;
+            border-radius: 1.25vh;
+        }
+        .iconfont.icon-shezhi{
+            font-size: 4vh;
+            color: white;
+            cursor: pointer;         
+        }
+        
+        *{
+            margin: 0px;
+            box-sizing: border-box;
+        }
+        
+        body{
+            height: 100vh;
+            background-image: url("./图片/(200).jpg");
+            background-attachment: fixed;
+            background-size: cover;
+            background-blend-mode: multiply;
+        }
+        .header {
+            height: 10vh;
+            
+            /* 使用 Flexbox */
+            display: flex;
+            align-items: center;      /* 垂直居中 */
+            justify-content: flex-end; /* 靠右对齐 */
+            padding-right: 5vh;       /* 右边距 */
+        }
+
+        .control_muted {
+            /* 不需要 position，不需要 vertical-align */
+            height: 7vh;
+            width: 7vh;
+            cursor: pointer;
+            /* 让图标在蓝块内居中 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .all_content{
+            height: 70%;
+            width: 100%;
+            background-color: rgba(rgb(140, 255, 0), green, blue, 0.3);
+            display: flex;
+            overflow: hidden;
+            align-items: center;
+            scroll-behavior: smooth;
+        }
+        .all_content > *{
+            width: 32vh;
+            height: 45vh;
+            flex-shrink: 0;
+            background-color: #9de61f;           
+            margin: 78px;
+            border-radius: 3vh;
+            box-shadow: 0 10px 10px rgba(0,0,0,0.3);
+            overflow: hidden;
+            position: relative;
+            transition: transform 1s ease;
+        }
+        .all_content > *:hover{
+            transform: translateY(-1.5vh) rotate(1deg);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+        .all_content > *:hover .title{
+            transform: translateY(-100%);
+        }
+
+        .all_content img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s ease;
+        }
+        .all_content > *:hover img{
+            transform: scale(1.2);
+        }
+        .all_content .title{
+            background-color: black;
+            color: white;
+            opacity: 0.6;
+            width: 100%;
+            height: 30%;
+            position: absolute;
+            text-align: center;
+            bottom: -30%;
+            transition: transform 1s ease;
+        }
+        .all_content h2{
+            margin-top: 1vh;
+        }
+        .all_content p{
+            line-height: 2.5rem;
+            
+        }
+               
+        .ending{
+            height: 20%;
+            background-color: rgba(0, 128, 0, 0.279);
+        }
+        .other{
+            position: relative;
+        }
+        .other img{
+            position: absolute;
+            right: 10vw;
+        }
